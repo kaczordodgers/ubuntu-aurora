@@ -124,9 +124,8 @@ class AuroraInitrdCheckTests(unittest.TestCase):
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("missing dockchannel-hid", res.stderr)
 
-    def test_sig_key_mismatch_against_vmlinuz_fails(self):
-        self._write_initrd(self.nvme_good, self.kbd_good)
-        # Provide a fake modinfo that returns a sig_key absent from vmlinuz.
+    def _signed_env(self):
+        """A fake modinfo that returns a sig_key."""
         fake_bin = self.base / "bin"
         fake_bin.mkdir()
         modinfo = fake_bin / "modinfo"
@@ -136,9 +135,52 @@ class AuroraInitrdCheckTests(unittest.TestCase):
             "if [ \"$2\" = vermagic ]; then echo '7.3.0-11-aurora SMP preempt mod_unload aarch64'; fi\n"
         )
         modinfo.chmod(0o755)
-        res = self._run(env_override={"PATH": f"{fake_bin}:{os.environ.get('PATH', '')}"})
+        return {"PATH": f"{fake_bin}:{os.environ.get('PATH', '')}"}
+
+    def test_sig_key_mismatch_against_vmlinuz_fails(self):
+        self._write_initrd(self.nvme_good, self.kbd_good)
+        res = self._run(env_override=self._signed_env())  # the key is absent from vmlinuz
         self.assertNotEqual(res.returncode, 0)
         self.assertIn("sig_key", res.stderr)
+
+    def _add_dkms_keyboard(self) -> bytes:
+        dkms = self.base / "modules" / self.kver / "updates/dkms/dockchannel-hid.ko"
+        dkms.parent.mkdir(parents=True)
+        dkms.write_bytes(b"FAKE_KBD_KO_DKMS")
+        return dkms.read_bytes()
+
+    def _write_modules_dep(self, *paths: str):
+        (self.base / "modules" / self.kver / "modules.dep").write_text("".join(f"{p}:\n" for p in paths))
+
+    def test_of_two_builds_the_one_depmod_lists_must_be_in_the_initrd(self):
+        dkms = self._add_dkms_keyboard()
+        # Both ways round: the order of the files in the folder must not decide.
+        for listed, right, wrong in (("updates/dkms", dkms, self.kbd_good), ("kernel/drivers", self.kbd_good, dkms)):
+            with self.subTest(listed):
+                self._write_modules_dep("kernel/drivers/nvme-apple.ko", f"{listed}/dockchannel-hid.ko")
+                self._write_initrd(self.nvme_good, right)
+                res = self._run()
+                self.assertEqual((res.returncode, res.stderr), (0, ""))
+                self._write_initrd(self.nvme_good, wrong)
+                res = self._run()
+                self.assertEqual(res.returncode, 1, res.stderr)
+                self.assertIn(f"differs from {self.base}/modules/{self.kver}/{listed}/dockchannel-hid.ko", res.stderr)
+
+    def test_module_missing_from_modules_dep_is_still_checked(self):
+        self._write_modules_dep("kernel/drivers/nvme-apple.ko", "updates/dkms/dockchannel-hid.ko")  # that file is gone
+        self._write_initrd(self.nvme_good, None)
+        res = self._run()
+        self.assertEqual(res.returncode, 1, res.stderr)
+        self.assertIn("missing dockchannel-hid", res.stderr)
+
+    def test_dkms_build_may_have_its_own_signing_key(self):
+        env = self._signed_env()  # the key is absent from vmlinuz
+        dkms = self._add_dkms_keyboard()
+        (self.mods / "nvme-apple.ko").unlink()
+        self._write_modules_dep("updates/dkms/dockchannel-hid.ko")
+        self._write_initrd(None, dkms)
+        res = self._run(env_override=env)
+        self.assertEqual((res.returncode, res.stderr), (0, ""))
 
 
 if __name__ == "__main__":
