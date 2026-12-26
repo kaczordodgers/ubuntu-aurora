@@ -1,10 +1,10 @@
 {
   "source": "aurora-proton",
-  "version": "11.9+aurora8",
+  "version": "11.9+aurora9",
   "kind": "native",
   "network": true,
   "cross": false,
-  "changes": "First Ubuntu package, built from the same pinned inputs as aurora-silicon/fex aa9bc3c5009 (matching fex-emu): GE-Proton11-9 with Aurora's Wine, FEX, DXVK and vkd3d-proton fixes for native ARM64 Steam.",
+  "changes": "Keep the sleeps of Wine's yield backoff short while a game waits for a lock or the next job (aurora-steam-native#79), and don't sleep in PeekMessage polls (aurora-steam-native#81).",
   "alarm": [
     "aurora-proton"
   ],

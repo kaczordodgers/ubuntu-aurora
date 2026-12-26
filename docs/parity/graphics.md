@@ -326,12 +326,12 @@ ABI checks), Valve Wine `981e2f0b`, Wine-Staging `6cc805ea`, Vulkan-Docs
 `v1.4.357` `vk.xml`/`video.xml`, `llvm-mingw-20261117-ucrt-ubuntu-22.04-aarch64`,
 `aurora-silicon/fex` `aa9bc3c5` (matching `fex-emu`, with `fex-emu`'s 10 submodules),
 `vkd3d-proton` `bfdb811c` (plus 6 submodules), DXVK `71ec7b5b` and `aurora-steam-native`
-(for the nine ntdll patches, both DXVK fixes and all 18 Borealis `vkd3d-*.patch` patches plus GE's swapchain-drain patch).
+(for the ten Wine patches, both DXVK fixes and all 18 Borealis `vkd3d-*.patch` patches plus GE's swapchain-drain patch).
 
 The build produces and ABI-verifies against GE-Proton11-9's originals:
 - Unix `ntdll.so` and ARM64X `ntdll.dll` from the same prepared Wine tree
 - `winepulse.so` (8ch cap)
-- `win32u.so` (Vulkan VR extension guard)
+- `win32u.so` (Vulkan VR extension guard, no sleep in `PeekMessage` polls)
 - `libarm64ecfex.{dll,so}` and `libwow64fex.{dll,so}`
 - ARM64X DXVK (D3D8, D3D9, D3D10Core, D3D11 and DXGI) with GE’s ten patches followed by event-query routing and storage allocation fixes
 - ARM64X `d3d12.dll` and `d3d12core.dll` (Borealis vkd3d-proton with ROV sample interlock)

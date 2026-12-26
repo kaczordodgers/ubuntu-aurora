@@ -16,10 +16,10 @@ Both halves of ntdll use the same prepared Wine tree. The Unix patches
 cover alert futexes, adaptive spin, syscall dispatch, virtual queries and
 aborted uninterrupted sections. Sustained explicit `NtYieldExecution` calls
 back off on Linux ARM64 while internal wait yields retain their original
-behavior. The PE patches add EL0 counter reads,
-GE-Proton11-9 fast wakeups and unwind caching. GE already uses the same
-`0xcd0` exception frame on ARM64EC and x64. The manifest records the patch
-order, the source commit for the backoff patch and both replacement hashes.
+behavior. Message polls in `win32u` yield without sleeping. The PE patches add
+EL0 counter reads, GE-Proton11-9 fast wakeups and unwind caching. GE already
+uses the same `0xcd0` exception frame on ARM64EC and x64. The manifest records
+the patch order, the source commit for both yield patches and both replacement hashes.
 The other eight patches and the GE-Proton11-9 ABI verifier come from
 `44e93652cd06`. The newer Steam Native tree no longer includes the
 GE-specific fast-wake patch or verifier.

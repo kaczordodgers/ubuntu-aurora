@@ -95,6 +95,7 @@ class AuroraProtonRecipeTests(unittest.TestCase):
             'wine-arm64-el0-qpc.patch',
             'ge-proton11-9/wine-arm64-futex-queue-fast-wake.patch',
             'wine-ntdll-unwind-seqlock-cache.patch',
+            'wine-win32u-message-poll-yield.patch',
             'wine-arm64-yield-spin-backoff.patch',
         ])
         self.assertEqual(len(inputs['vkd3d_patches']), 18)
@@ -177,7 +178,8 @@ class AuroraProtonRecipeTests(unittest.TestCase):
         spec = json.loads((PROTON_DIR / 'debian/inputs.json').read_text())
         dispatcher = 'wine-arm64-slim-syscall-dispatcher.patch'
         verifier = 'ge-proton11-9/verify-ntdll.py'
-        backoff = ['wine-arm64-yield-spin-backoff.patch', 'test-yield-spin-backoff.sh', 'yield-spin-backoff-test.c']
+        backoff = ['wine-arm64-yield-spin-backoff.patch', 'test-yield-spin-backoff.sh', 'yield-spin-backoff-test.c',
+                   'wine-win32u-message-poll-yield.patch']
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             for key, names in [('steam_native_commit', [verifier, dispatcher]),
@@ -265,8 +267,10 @@ class AuroraProtonRecipeTests(unittest.TestCase):
             self.assertEqual(manifest['schema'], 2)
             self.assertEqual(len(manifest['replacements']), 15)
             self.assertEqual(manifest['ntdll_patches']['commit'], real_spec['steam_native_commit'])
-            self.assertEqual(manifest['ntdll_patches']['commit_overrides'],
-                             {'proton/wine-arm64-yield-spin-backoff.patch': real_spec['yield_backoff_commit']})
+            self.assertEqual(manifest['ntdll_patches']['commit_overrides'], {
+                'proton/wine-win32u-message-poll-yield.patch': real_spec['yield_backoff_commit'],
+                'proton/wine-arm64-yield-spin-backoff.patch': real_spec['yield_backoff_commit'],
+            })
             self.assertEqual(manifest['ntdll_patches']['order'],
                              ['proton/' + name for name in real_spec['ntdll_patches']])
             self.assertEqual(len(manifest['ge_dxvk_patches']['order']), 10)

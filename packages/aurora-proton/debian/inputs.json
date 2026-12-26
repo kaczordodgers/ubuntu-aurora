@@ -6,7 +6,7 @@
   "fex_commit": "aa9bc3c5009a4b69dda18cac7a321c9ff74aba97",
   "vkd3d_commit": "bfdb811c6d7ccd8c6151f19532654b063a6631f2",
   "steam_native_commit": "44e93652cd067c9ba32f9c7c5479eaf88146ebf5",
-  "yield_backoff_commit": "048670c2edc9e220a12d503079c1d89843ef4973",
+  "yield_backoff_commit": "eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a",
   "llvm_mingw_archive": "llvm-mingw-20261117-ucrt-ubuntu-22.04-aarch64.tar.xz",
   "ge_archive": "GE-Proton11-9-aarch64.tar.gz",
   "ge_archive_root": "GE-Proton11-9-aarch64",
@@ -21,6 +21,7 @@
     "wine-arm64-el0-qpc.patch",
     "ge-proton11-9/wine-arm64-futex-queue-fast-wake.patch",
     "wine-ntdll-unwind-seqlock-cache.patch",
+    "wine-win32u-message-poll-yield.patch",
     "wine-arm64-yield-spin-backoff.patch"
   ],
   "vkd3d_patches": [
@@ -262,9 +263,9 @@
       "sha256": "b51e41e139c76912426773cbd3f3cf3a32c241556bbc043d9d25b4caa413977a"
     },
     {
-      "filename": "aurora-steam-native-048670c2edc9e220a12d503079c1d89843ef4973.tar.gz",
-      "url": "https://codeload.github.com/aurora-silicon/aurora-steam-native/tar.gz/048670c2edc9e220a12d503079c1d89843ef4973",
-      "sha256": "46be386010e2fcde1ab4f4ae03d1d4d016580749a3a38db7b6d82460d1f33740"
+      "filename": "aurora-steam-native-eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a.tar.gz",
+      "url": "https://codeload.github.com/aurora-silicon/aurora-steam-native/tar.gz/eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a",
+      "sha256": "dbde6c407536e8bb29f78ae3e37b407128083c2d7b64921770319e29af77638c"
     },
     {
       "filename": "SPIRV-Headers-f88a2d766840fc825af1fc065977953ba1fa4a91.tar.gz",

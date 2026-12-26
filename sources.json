@@ -553,10 +553,10 @@
         "commit": "44e93652cd067c9ba32f9c7c5479eaf88146ebf5"
       },
       "wine-yield-backoff": {
-        "source_url": "https://codeload.github.com/aurora-silicon/aurora-steam-native/tar.gz/048670c2edc9e220a12d503079c1d89843ef4973",
-        "archive_file": "aurora-steam-native-048670c2edc9e220a12d503079c1d89843ef4973.tar.gz",
-        "sha256": "46be386010e2fcde1ab4f4ae03d1d4d016580749a3a38db7b6d82460d1f33740",
-        "commit": "048670c2edc9e220a12d503079c1d89843ef4973"
+        "source_url": "https://codeload.github.com/aurora-silicon/aurora-steam-native/tar.gz/eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a",
+        "archive_file": "aurora-steam-native-eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a.tar.gz",
+        "sha256": "dbde6c407536e8bb29f78ae3e37b407128083c2d7b64921770319e29af77638c",
+        "commit": "eba36db5d8d1f7ed43a13aa0566f912fe7b5fd4a"
       },
       "dxvk": {
         "source_url": "https://codeload.github.com/doitsujin/dxvk/tar.gz/71ec7b5be6c517db39bcca4d38f38a63f6ddbc56",
